@@ -1,6 +1,6 @@
 # Predicting UK Used Car Prices with Machine Learning
 
-Code for the report *Predicting UK Used Car Prices with Machine Learning*. It cleans the
+ *Predicting UK Used Car Prices with Machine Learning*. It cleans the
 100,000 UK Used Car Data Set, compares four pricing models (a look-up baseline, ridge
 regression, random forest and LightGBM) under two scenarios, and explains the best model
 with SHAP values.
@@ -9,9 +9,9 @@ with SHAP values.
 - **Scenario B (unseen models):** 5-fold cross-validation grouped by car model, so every
   listing of a model is held out together.
 
-## 1. Get the data
+## 1. Data acces:
 
-Download the dataset from Kaggle (Desai, 2020):
+Download from Kaggle (Desai, 2020):
 https://www.kaggle.com/datasets/adityadesai13/used-car-dataset-ford-and-mercedes
 
 Unzip it and copy the nine manufacturer files into `data/raw/`:
@@ -23,7 +23,7 @@ audi.csv  bmw.csv  ford.csv  hyundi.csv  merc.csv  skoda.csv  toyota.csv  vauxha
 `cclass.csv`, `focus.csv` and the two "unclean" files are not used (see report Section 3.2).
 The data is not included in this repository, so download it from the source above.
 
-## 2. Install
+## 2. Installation:
 
 Python 3.10 or later:
 
@@ -33,7 +33,7 @@ pip install -r requirements.txt
 
 ## 3. Run (from the repository root, in this order)
 
-| Command | What it does | Time |
+| Command | Function | Time |
 |---|---|---|
 | `python src/data_prep.py` | Loads, combines and cleans the data; writes `outputs/cleaning_log.csv` | ~5 s |
 | `python src/eda.py` | Figures 1–3 | ~10 s |
@@ -46,7 +46,7 @@ All random processes use seed 42, so results are reproducible.
 
 ## 4. Outputs
 
-| File | Used in report |
+| File | Use in report |
 |---|---|
 | `cleaning_log.csv` | Section 3.2 – rows removed or fixed at each cleaning step |
 | `depreciation_share_by_age.csv` | Section 3.3 / Figure 2 |
@@ -62,16 +62,12 @@ All random processes use seed 42, so results are reproducible.
 ```
 ├── README.md
 ├── requirements.txt
-├── data/raw/            <- put the nine CSVs here (not committed)
-├── outputs/             <- figures and results
+├── data/raw/            
+├── outputs/             
 └── src/
     ├── data_prep.py     <- loading, cleaning, transformation, leak-free imputer
     ├── eda.py           <- exploratory figures (1–3)
     └── modelling.py     <- models, cross-validation, error analysis, SHAP (4–6)
 ```
 
-## Note on data leakage
 
-Rows are only removed by fixed rules (duplicates, impossible years, mislabelled listings).
-Anything learned from the data, such as imputation medians, scaling and encoding, sits inside
-the model pipelines and is fitted on the training folds only.
